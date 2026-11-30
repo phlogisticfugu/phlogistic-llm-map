@@ -2,8 +2,10 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 const container = d3.select("#container");
 
 // Declare the chart dimensions and margins.
-const width = window.innerWidth - 40;
-const height = window.innerHeight - 40;
+// Keep a wider/taller canvas for dense lineages (single screen would get too crowded
+// once the dataset grew to ~150 models); smaller windows simply get a scaled view.
+const width = Math.max(window.innerWidth, 2600) - 40;
+const height = Math.max(window.innerHeight, 1250) - 40;
 const marginTop = 20;
 const marginRight = 80;
 const marginBottom = 20;
@@ -150,13 +152,16 @@ svg.append("g")
     .style("font-size", "22px");
 
 // Add a legend
+// two-column legend so the growing publisher list doesn't cover half the map
+const legendCols = publishers_with_num_models.length > 14 ? 2 : 1
+const legendColWidth = 240
 const legend = svg.append("g")
     .attr("class", "legend")
     .attr("transform", `translate(${marginLeft}, ${marginTop})`)  // Moved to upper left
     .selectAll("g")
     .data(publishers_with_num_models)
     .enter().append("g")
-    .attr("transform", (d, i) => `translate(0, ${i * 20})`);
+    .attr("transform", (d, i) => `translate(${(i % legendCols) * legendColWidth}, ${Math.floor(i / legendCols) * 20})`);
 
 // legend color blocks
 legend.append("rect")

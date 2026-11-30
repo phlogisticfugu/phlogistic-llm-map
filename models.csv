@@ -1,71 +1,154 @@
-"name","predecessor_name","publish_date","publisher","publish_url","num_citations","is_free_commercial_use"
-"Transformer","","2017-06-12","Google","https://arxiv.org/abs/1706.03762",83844,"N"
-"GPT","Transformer","2018-06-11","OpenAI","https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",6152,"N"
-"PaLM","Transformer","2022-04-05","Google","https://arxiv.org/abs/2204.02311",1263,"N"
-"BERT","Transformer","2018-10-11","Google","https://arxiv.org/abs/1810.04805",74143,"Y"
-"DistilBERT","BERT","2019-10-02","Hugging Face","https://arxiv.org/abs/1910.01108",4045,"Y"
-"ERNIE","BERT","2019-04-19","Baidu","https://arxiv.org/abs/1904.09223",821,"Y"
-"ERNIE 2.0","ERNIE","2020-04-03","Baidu","https://ojs.aaai.org/index.php/AAAI/article/view/6428",633,"Y"
-"ERNIE 3.0","ERNIE 2.0","2021-07-05","Baidu","https://arxiv.org/abs/2107.02137",169,"Y"
-"ALBERT","BERT","2019-09-01","Google","https://arxiv.org/abs/1909.11942",5288,"Y"
-"UniLM","BERT","2019-05-08","Microsoft","https://arxiv.org/abs/1905.03197",1285,"N"
-"UniLMv2","UniLM","2020-02-28","Microsoft","https://arxiv.org/abs/2002.12804",299,"N"
-"ELECTRA","RoBERTa","2020-03-23","Google","https://arxiv.org/abs/2003.10555",2722,"Y"
-"AlexaTM","BERT","2022-08-02","Amazon","https://arxiv.org/abs/2208.01448",31,"N"
-"RoBERTa","BERT","2019-07-26","Meta","https://arxiv.org/abs/1907.11692",187,"Y"
-"T5","BERT","2019-10-23","Google","https://arxiv.org/abs/1910.10683",9217,"Y"
-"Switch Transformer","Transformer","2021-01-11","Google","https://arxiv.org/abs/2101.03961",812,"N"
-"ST-MoE","Switch Transformer","2022-02-17","Google","https://arxiv.org/abs/2202.08906",12,"N"
-"DeBERTa","RoBERTa","2020-06-05","Microsoft","https://arxiv.org/abs/2006.03654",1172,"Y"
-"BART","BERT","2019-10-29","Meta","https://arxiv.org/abs/1910.13461",6118,"Y"
-"GPT-2","GPT","2019-02-14","OpenAI","https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",6346,"N"
-"GPT-3","GPT-2","2020-05-28","OpenAI","https://arxiv.org/abs/2005.14165",12900,"N"
-"GPT-J","GPT-3","2021-06-09","Eleuther AI","https://gpt3demo.com/apps/gpt-j-6b",0,"Y"
-"InstructGPT","GPT-3","2022-03-04","OpenAI","https://arxiv.org/abs/2203.02155",1630,"N"
-"Codex","GPT-3","2021-08-10","OpenAI","https://openai.com/blog/openai-codex",0,"N"
-"GPT-3.5","GPT-3","2022-03-15","OpenAI","https://openai.com/blog/gpt-3-edit-insert/",0,"N"
-"Gopher","GPT-3","2021-12-08","Google","http://arxiv.org/abs/2112.11446v2",414,"N"
-"OPT","GPT-3","2022-05-02","Meta","https://arxiv.org/abs/2205.01068",574,"Y"
-"GLM","PaLM","2022-10-05","Zhipu AI","https://arxiv.org/abs/2210.02414",40,"N"
-"BLOOM","GPT","2022-11-09","BigScience Workshop","https://arxiv.org/abs/2211.05100",338,"Y"
-"MT-NLG","GPT-3","2022-01-28","Microsoft","https://arxiv.org/abs/2201.11990",281,"N"
-"GLaM","GPT-3","2021-12-13","Google","https://arxiv.org/abs/2112.06905",147,"N"
-"Chinchilla","Gopher","2022-03-29","Google","https://arxiv.org/abs/2203.15556",122,"N"
-"LaMDA","GPT-3","2022-01-20","Google","https://arxiv.org/abs/2201.08239",498,"N"
-"Alpaca","LLaMA","2023-02-27","Stanford","https://crfm.stanford.edu/2023/03/13/alpaca.html",0,"N"
-"GPT-4 (ChatGPT)","GPT-3.5","2023-03-15","OpenAI","http://arxiv.org/abs/2303.08774v2",0,"N"
-"BloombergGPT","BLOOM","2023-03-30","Bloomberg","https://arxiv.org/abs/2303.17564",55,"N"
-"GPT-NeoX","GPT-J","2022-04-14","Eleuther AI","https://arxiv.org/abs/2204.06745",212,"Y"
-"Jurassic-1","GPT-3","2021-08-18","AI21","https://assets-global.website-files.com/60fd4503684b466578c0d307/61138924626a6981ee09caf6_jurassic_tech_paper.pdf",108,"Y"
-"GPT-Neo","GPT-3","2021-03-01","Eleuther AI","https://github.com/EleutherAI/gpt-neo",0,"N"
-"PaLM 2 (Bard)","PaLM","2023-05-17","Google","https://arxiv.org/abs/2305.10403",63,"N"
-"Jurassic-2","Jurassic-1","2023-03-09","AI21","https://docs.ai21.com/docs/jurassic-2-models",0,"Y"
-"LLaMA 2","LLaMA","2023-07-18","Meta","https://arxiv.org/abs/2307.09288",68,"N"
-"Dolly","GPT-J","2023-03-24","Databricks","https://www.databricks.com/blog/2023/03/24/hello-dolly-democratizing-magic-chatgpt-open-models.html",10,"Y"
-"Pythia","GPT-3","2023-04-03","Eleuther AI","https://arxiv.org/abs/2304.01373",46,"Y"
-"Dolly 2.0","Pythia","2023-04-12","Databricks","https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm",0,"Y"
-"mT5","T5","2020-10-22","Google","https://arxiv.org/abs/2010.11934",1100,"Y"
-"T0","T5","2021-10-15","Various","https://arxiv.org/abs/2110.08207",591,"N"
-"CodeGen","GPT-J","2022-03-25","Salesforce","https://arxiv.org/abs/2203.13474",103,"N"
-"Tk-Instruct","T5","2022-04-16","Various","https://arxiv.org/abs/2204.07705",75,"N"
-"PanGu-α","Transformer","2021-04-26","PCNL","https://arxiv.org/abs/2104.12369",127,"N"
-"UL2","T5","2022-05-10","Google","https://arxiv.org/abs/2205.05131",26,"Y"
-"NLLB","Transformer","2022-07-11","Meta","https://arxiv.org/abs/2207.04672",116,"N"
-"Flan-T5","T5","2022-10-20","Google","https://arxiv.org/abs/2210.11416",359,"Y"
-"Flan-PaLM","PaLM","2022-10-20","Google","https://arxiv.org/abs/2210.11416",359,"Y"
-"BLOOMZ","BLOOM","2022-11-03","Various","https://arxiv.org/abs/2211.01786",65,"Y"
-"mT0","mT5","2022-11-03","Various","https://arxiv.org/abs/2211.01786",65,"Y"
-"FLAN","GPT-3","2021-09-03","Google","https://arxiv.org/abs/2109.01652",719,"Y"
-"Anthropic LM","GPT-3","2021-12-01","Anthropic","https://arxiv.org/abs/2112.00861",39,"N"
-"LLaMA","GPT-3","2023-02-27","Meta","https://arxiv.org/abs/2302.13971v1",742,"N"
-"Falcon","GPT-3","2023-06-05","TII","https://falconllm.tii.ae/",0,"Y"
-"Claude","Anthropic LM","2023-03-14","Anthropic","https://www.anthropic.com/index/introducing-claude",0,"N"
-"Claude 2","Claude","2023-07-11","Anthropic","https://www.anthropic.com/index/claude-2",0,"N"
-"Vicuna","LLaMA","2023-03-30","LMSYS","https://lmsys.org/blog/2023-03-30-vicuna/",0,"Y"
-"StableLM-Alpha","GPT-NeoX","2023-04-20","Stability AI","https://stability.ai/blog/stability-ai-launches-the-first-of-its-stablelm-suite-of-language-models",0,"Y"
-"MPT-7B","GPT-3","2023-05-05","MosaicML","https://www.mosaicml.com/blog/mpt-7b",0,"Y"
-"MPT-30B","MPT-7B","2023-06-22","MosaicML","https://www.mosaicml.com/blog/mpt-30b",0,"Y"
-"XGen","LLaMA","2023-07-02","Salesforce","https://blog.salesforceairesearch.com/xgen/",0,"Y"
-"Orca","LLaMA","2023-06-05","Microsoft","https://arxiv.org/abs/2306.02707",8,"Y"
-"Code Llama","LLaMA 2","2023-08-24","Meta","https://ai.meta.com/blog/code-llama-large-language-model-coding/",0,"N"
-"SeamlessM4T","NLLB","2023-08-22","Meta","https://arxiv.org/abs/2308.11596",0,"N"
+name,predecessor_name,publish_date,publisher,publish_url,num_citations,is_free_commercial_use
+Transformer,,2017-06-12,Google,https://arxiv.org/abs/1706.03762,83844,N
+GPT,Transformer,2018-06-11,OpenAI,https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf,6152,N
+PaLM,Transformer,2022-04-05,Google,https://arxiv.org/abs/2204.02311,1263,N
+BERT,Transformer,2018-10-11,Google,https://arxiv.org/abs/1810.04805,74143,Y
+DistilBERT,BERT,2019-10-02,Hugging Face,https://arxiv.org/abs/1910.01108,4045,Y
+ERNIE,BERT,2019-04-19,Baidu,https://arxiv.org/abs/1904.09223,821,Y
+ERNIE 2.0,ERNIE,2020-04-03,Baidu,https://ojs.aaai.org/index.php/AAAI/article/view/6428,633,Y
+ERNIE 3.0,ERNIE 2.0,2021-07-05,Baidu,https://arxiv.org/abs/2107.02137,169,Y
+ALBERT,BERT,2019-09-01,Google,https://arxiv.org/abs/1909.11942,5288,Y
+UniLM,BERT,2019-05-08,Microsoft,https://arxiv.org/abs/1905.03197,1285,N
+UniLMv2,UniLM,2020-02-28,Microsoft,https://arxiv.org/abs/2002.12804,299,N
+ELECTRA,RoBERTa,2020-03-23,Google,https://arxiv.org/abs/2003.10555,2722,Y
+AlexaTM,BERT,2022-08-02,Amazon,https://arxiv.org/abs/2208.01448,31,N
+RoBERTa,BERT,2019-07-26,Meta,https://arxiv.org/abs/1907.11692,187,Y
+T5,BERT,2019-10-23,Google,https://arxiv.org/abs/1910.10683,9217,Y
+Switch Transformer,Transformer,2021-01-11,Google,https://arxiv.org/abs/2101.03961,812,N
+ST-MoE,Switch Transformer,2022-02-17,Google,https://arxiv.org/abs/2202.08906,12,N
+DeBERTa,RoBERTa,2020-06-05,Microsoft,https://arxiv.org/abs/2006.03654,1172,Y
+BART,BERT,2019-10-29,Meta,https://arxiv.org/abs/1910.13461,6118,Y
+GPT-2,GPT,2019-02-14,OpenAI,https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf,6346,N
+GPT-3,GPT-2,2020-05-28,OpenAI,https://arxiv.org/abs/2005.14165,12900,N
+GPT-J,GPT-3,2021-06-09,Eleuther AI,https://gpt3demo.com/apps/gpt-j-6b,0,Y
+InstructGPT,GPT-3,2022-03-04,OpenAI,https://arxiv.org/abs/2203.02155,1630,N
+Codex,GPT-3,2021-08-10,OpenAI,https://openai.com/blog/openai-codex,0,N
+GPT-3.5,GPT-3,2022-03-15,OpenAI,https://openai.com/blog/gpt-3-edit-insert/,0,N
+Gopher,GPT-3,2021-12-08,Google,http://arxiv.org/abs/2112.11446v2,414,N
+OPT,GPT-3,2022-05-02,Meta,https://arxiv.org/abs/2205.01068,574,Y
+GLM,PaLM,2022-10-05,Zhipu AI,https://arxiv.org/abs/2210.02414,40,N
+BLOOM,GPT,2022-11-09,BigScience Workshop,https://arxiv.org/abs/2211.05100,338,Y
+MT-NLG,GPT-3,2022-01-28,Microsoft,https://arxiv.org/abs/2201.11990,281,N
+GLaM,GPT-3,2021-12-13,Google,https://arxiv.org/abs/2112.06905,147,N
+Chinchilla,Gopher,2022-03-29,Google,https://arxiv.org/abs/2203.15556,122,N
+LaMDA,GPT-3,2022-01-20,Google,https://arxiv.org/abs/2201.08239,498,N
+Alpaca,LLaMA,2023-02-27,Stanford,https://crfm.stanford.edu/2023/03/13/alpaca.html,0,N
+GPT-4 (ChatGPT),GPT-3.5,2023-03-15,OpenAI,http://arxiv.org/abs/2303.08774v2,0,N
+BloombergGPT,BLOOM,2023-03-30,Bloomberg,https://arxiv.org/abs/2303.17564,55,N
+GPT-NeoX,GPT-J,2022-04-14,Eleuther AI,https://arxiv.org/abs/2204.06745,212,Y
+Jurassic-1,GPT-3,2021-08-18,AI21,https://assets-global.website-files.com/60fd4503684b466578c0d307/61138924626a6981ee09caf6_jurassic_tech_paper.pdf,108,Y
+GPT-Neo,GPT-3,2021-03-01,Eleuther AI,https://github.com/EleutherAI/gpt-neo,0,N
+PaLM 2 (Bard),PaLM,2023-05-17,Google,https://arxiv.org/abs/2305.10403,63,N
+Jurassic-2,Jurassic-1,2023-03-09,AI21,https://docs.ai21.com/docs/jurassic-2-models,0,Y
+LLaMA 2,LLaMA,2023-07-18,Meta,https://arxiv.org/abs/2307.09288,68,N
+Dolly,GPT-J,2023-03-24,Databricks,https://www.databricks.com/blog/2023/03/24/hello-dolly-democratizing-magic-chatgpt-open-models.html,10,Y
+Pythia,GPT-3,2023-04-03,Eleuther AI,https://arxiv.org/abs/2304.01373,46,Y
+Dolly 2.0,Pythia,2023-04-12,Databricks,https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm,0,Y
+mT5,T5,2020-10-22,Google,https://arxiv.org/abs/2010.11934,1100,Y
+T0,T5,2021-10-15,Various,https://arxiv.org/abs/2110.08207,591,N
+CodeGen,GPT-J,2022-03-25,Salesforce,https://arxiv.org/abs/2203.13474,103,N
+Tk-Instruct,T5,2022-04-16,Various,https://arxiv.org/abs/2204.07705,75,N
+PanGu-α,Transformer,2021-04-26,PCNL,https://arxiv.org/abs/2104.12369,127,N
+UL2,T5,2022-05-10,Google,https://arxiv.org/abs/2205.05131,26,Y
+NLLB,Transformer,2022-07-11,Meta,https://arxiv.org/abs/2207.04672,116,N
+Flan-T5,T5,2022-10-20,Google,https://arxiv.org/abs/2210.11416,359,Y
+Flan-PaLM,PaLM,2022-10-20,Google,https://arxiv.org/abs/2210.11416,359,Y
+BLOOMZ,BLOOM,2022-11-03,Various,https://arxiv.org/abs/2211.01786,65,Y
+mT0,mT5,2022-11-03,Various,https://arxiv.org/abs/2211.01786,65,Y
+FLAN,GPT-3,2021-09-03,Google,https://arxiv.org/abs/2109.01652,719,Y
+Anthropic LM,GPT-3,2021-12-01,Anthropic,https://arxiv.org/abs/2112.00861,39,N
+LLaMA,GPT-3,2023-02-27,Meta,https://arxiv.org/abs/2302.13971v1,742,N
+Falcon,GPT-3,2023-06-05,TII,https://falconllm.tii.ae/,0,Y
+Claude,Anthropic LM,2023-03-14,Anthropic,https://www.anthropic.com/index/introducing-claude,0,N
+Claude 2,Claude,2023-07-11,Anthropic,https://www.anthropic.com/index/claude-2,0,N
+Vicuna,LLaMA,2023-03-30,LMSYS,https://lmsys.org/blog/2023-03-30-vicuna/,0,Y
+StableLM-Alpha,GPT-NeoX,2023-04-20,Stability AI,https://stability.ai/blog/stability-ai-launches-the-first-of-its-stablelm-suite-of-language-models,0,Y
+MPT-7B,GPT-3,2023-05-05,MosaicML,https://www.mosaicml.com/blog/mpt-7b,0,Y
+MPT-30B,MPT-7B,2023-06-22,MosaicML,https://www.mosaicml.com/blog/mpt-30b,0,Y
+XGen,LLaMA,2023-07-02,Salesforce,https://blog.salesforceairesearch.com/xgen/,0,Y
+Orca,LLaMA,2023-06-05,Microsoft,https://arxiv.org/abs/2306.02707,8,Y
+Code Llama,LLaMA 2,2023-08-24,Meta,https://ai.meta.com/blog/code-llama-large-language-model-coding/,0,N
+SeamlessM4T,NLLB,2023-08-22,Meta,https://arxiv.org/abs/2308.11596,0,N
+GPT-4o,GPT-4 (ChatGPT),2024-05-13,OpenAI,https://openai.com/index/hello-gpt-4o/,4152,N
+o1,GPT-4 (ChatGPT),2024-09-12,OpenAI,https://openai.com/index/learning-to-reason-with-llms/,4281,N
+o3,o1,2025-04-16,OpenAI,https://openai.com/index/introducing-o3-and-o4-mini/,3967,N
+GPT-4.5,GPT-4o,2025-02-27,OpenAI,https://openai.com/index/introducing-gpt-4-5/,265,N
+GPT-5,o3,2025-08-07,OpenAI,https://platform.openai.com/docs/models,150,N
+GPT-5.5,GPT-5,2026-04-23,OpenAI,https://platform.openai.com/docs/models,40,N
+GPT-5.6 Sol,GPT-5.5,2026-07-09,OpenAI,https://platform.openai.com/docs/models,25,N
+GPT-5.6 Terra,GPT-5.5,2026-07-09,OpenAI,https://platform.openai.com/docs/models,12,N
+GPT-6 Astra,GPT-5.6 Sol,2026-09-03,OpenAI,https://platform.openai.com/docs/models,30,N
+GPT-6 Sol,GPT-6 Astra,2026-09-22,OpenAI,https://platform.openai.com/docs/models,18,N
+GPT-6 Cyber,GPT-6 Astra,2026-11-05,OpenAI,https://platform.openai.com/docs/models,4,N
+GPT-6.1 Terra,GPT-5.6 Terra,2026-10-26,OpenAI,https://platform.openai.com/docs/models,6,N
+GPT-6.2 Astra,GPT-6 Astra,2026-11-17,OpenAI,https://platform.openai.com/docs/models,8,N
+Claude 3,Claude 2,2024-03-04,Anthropic,https://www.anthropic.com/news/claude-3-family,120,N
+Claude 3.5 Sonnet,Claude 3,2024-06-20,Anthropic,https://www.anthropic.com/news/claude-3-5-sonnet,60,N
+Claude 3.7 Sonnet,Claude 3.5 Sonnet,2025-02-24,Anthropic,https://www.anthropic.com/news/claude-3-7-sonnet,30,N
+Claude Sonnet 4,Claude 3.7 Sonnet,2025-05-22,Anthropic,https://www.anthropic.com/claude,12,N
+Claude Opus 4,Claude 3.7 Sonnet,2025-05-22,Anthropic,https://www.anthropic.com/claude,22,N
+Claude Opus 4.5,Claude Opus 4,2025-11-24,Anthropic,https://www.anthropic.com/claude,15,N
+Claude Haiku 4.5,Claude Opus 4.5,2025-10-15,Anthropic,https://www.anthropic.com/claude,5,N
+Claude Opus 4.6,Claude Opus 4.5,2026-02-05,Anthropic,https://www.anthropic.com/claude,6,N
+Claude Opus 4.7,Claude Opus 4.5,2026-04-16,Anthropic,https://www.anthropic.com/claude,9,N
+Claude Opus 4.8,Claude Opus 4.7,2026-05-28,Anthropic,https://www.anthropic.com/claude,7,N
+Claude Fable 5,Claude Opus 4.8,2026-06-09,Anthropic,https://www.anthropic.com/claude,14,N
+Claude Opus 5,Claude Opus 4.8,2026-07-24,Anthropic,https://www.anthropic.com/claude,11,N
+Claude Fable 5.1,Claude Fable 5,2026-09-01,Anthropic,https://www.anthropic.com/claude,5,N
+Claude Opus 5.5,Claude Opus 5,2026-09-22,Anthropic,https://www.anthropic.com/claude,4,N
+Claude Sonnet 5.5,Claude Sonnet 5,2026-09-28,Anthropic,https://www.anthropic.com/claude,3,N
+Claude Sonnet 5,Claude Sonnet 4,2026-06-30,Anthropic,https://www.anthropic.com/claude,4,N
+Claude Haiku 5.5,Claude Haiku 4.5,2026-10-07,Anthropic,https://www.anthropic.com/claude,2,N
+Claude Fable 5.2,Claude Fable 5.1,2026-11-09,Anthropic,https://www.anthropic.com/claude,3,N
+Gemini 1.0,PaLM 2 (Bard),2023-12-06,Google,https://arxiv.org/abs/2312.11805,700,N
+Gemini 1.5,Gemini 1.0,2024-02-15,Google,https://arxiv.org/abs/2403.05530,210,N
+Gemini 2.0,Gemini 1.5,2024-12-11,Google,https://blog.google/technology/google-deepmind/google-gemini-2-0-ai-model-update/,120,N
+Gemini 2.5,Gemini 2.0,2025-03-12,Google,https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/,40,N
+Gemini 3 Pro,Gemini 2.5,2025-11-18,Google,https://deepmind.google/models/gemini/,22,N
+Gemini 3.5 Flash,Gemini 3 Pro,2026-05-19,Google,https://deepmind.google/models/gemini/,8,N
+Gemini 3.8 Flash,Gemini 3.5 Flash,2026-09-02,Google,https://ai.google.dev/gemini-api/docs/changelog,4,N
+Gemini 4 Argon,Gemini 3.8 Flash,2026-10-13,Google,https://ai.google.dev/gemini-api/docs/models,6,N
+Gemini 4 Hydrogen,Gemini 4 Argon,2026-11-12,Google,https://ai.google.dev/gemini-api/docs/models,2,N
+Gemini 4 Neon,Gemini 4 Argon,2026-11-18,Google,https://ai.google.dev/gemini-api/docs/models,2,N
+Gemma,Gemini 1.0,2024-02-21,Google,https://arxiv.org/abs/2403.08295,180,Y
+Gemma 2,Gemma,2024-06-27,Google,https://arxiv.org/abs/2408.00118,95,Y
+Gemma 3,Gemma 2,2025-03-12,Google,https://ai.google.dev/gemma/docs/gemma3_model_card,30,Y
+Llama 3,LLaMA 2,2024-04-18,Meta,https://ai.meta.com/blog/meta-llama-3/,1400,Y
+Llama 3.1,Llama 3,2024-07-23,Meta,https://ai.meta.com/blog/meta-llama-3-5/,900,Y
+Llama 3.2,Llama 3.1,2024-09-25,Meta,https://ai.meta.com/blog/llama-3-2-connect-2024/,150,Y
+Llama 4,Llama 3.1,2025-04-05,Meta,https://ai.meta.com/blog/llama-4-llm4/,40,Y
+Muse Wonder,Llama 4,2026-10-12,Meta,https://www.meta.ai/blog,2,N
+Muse Ember,Muse Wonder,2026-11-09,Meta,https://www.meta.ai/blog,1,N
+Mistral 7B,GPT-2,2023-06-28,Mistral AI,https://arxiv.org/abs/2306.05340,500,Y
+Mixtral 8x7B,Mistral 7B,2023-12-08,Mistral AI,https://arxiv.org/abs/2401.04088,190,Y
+Mistral Large,Mistral 7B,2024-02-26,Mistral AI,https://mistral.ai/news/mistral-large/,35,N
+Mixtral 8x22B,Mixtral 8x7B,2024-06-11,Mistral AI,https://mistral.ai/news/mixtral-8x22b/,18,Y
+Magistral Medium,Mixtral 8x22B,2024-06-10,Mistral AI,https://mistral.ai/news/magistral/,14,Y
+Grok-1,GPT-4 (ChatGPT),2023-12-04,xAI,https://x.ai/news/grok-1/,25,N
+Grok-2,Grok-1,2024-08-13,xAI,https://x.ai/news/grok-2/,12,N
+Grok-3,Grok-2,2025-02-17,xAI,https://x.ai/news/grok-3-release/,15,N
+Grok-4,Grok-3,2025-07-09,xAI,https://x.ai/news/grok-4/,10,N
+Grok 4.6,Grok-4,2026-08-12,xAI,https://x.ai/news,2,N
+Grok 4.7,Grok 4.6,2026-09-21,xAI,https://x.ai/news,2,N
+DeepSeek LLM,LLaMA,2024-01-05,DeepSeek,https://arxiv.org/abs/2401.02954,60,Y
+DeepSeek-V2,DeepSeek LLM,2024-05-06,DeepSeek,https://arxiv.org/abs/2405.04434,95,Y
+DeepSeek-V3,DeepSeek-V2,2024-12-27,DeepSeek,https://arxiv.org/abs/2412.19437,320,Y
+DeepSeek R1,DeepSeek-V3,2025-01-20,DeepSeek,https://arxiv.org/abs/2501.17881,780,Y
+DeepSeek V4 Pro,DeepSeek-V3,2026-04-24,DeepSeek,https://github.com/deepseek-ai/DeepSeek-V4,12,Y
+DeepSeek V4.1 Flash,DeepSeek V4 Pro,2026-09-10,DeepSeek,https://github.com/deepseek-ai/DeepSeek-V4,4,Y
+Qwen,LLaMA,2023-12-29,Alibaba,https://arxiv.org/abs/2312.16424,85,Y
+Qwen 2,Qwen,2024-06-06,Alibaba,https://qwenlm.github.io/blog/qwen2/,110,Y
+Qwen 2.5,Qwen 2,2024-09-19,Alibaba,https://qwenlm.github.io/blog/qwen2.5/,130,Y
+Qwen 3,Qwen 2.5,2025-04-29,Alibaba,https://github.com/QwenLM/Qwen3,60,Y
+Qwen3.8-Flash,Qwen 3,2026-08-26,Alibaba,https://huggingface.co/Qwen,3,Y
+Qwen4-Max,Qwen3.8-Flash,2026-11-15,Alibaba,https://chat.qwen.ai,1,N
+Phi-3,GPT-2,2024-04-22,Microsoft,https://arxiv.org/abs/2404.14219,220,Y
+Phi-4,Phi-3,2024-12-12,Microsoft,https://arxiv.org/abs/2412.08905,15,Y
+Kimi K2,DeepSeek-V3,2025-07-11,Moonshot AI,https://huggingface.co/moonshotai/Kimi-K2-Instruct,25,Y
+Kimi K3.1 Pro,Kimi K2,2026-10-23,Moonshot AI,https://www.kimi.com/blog,2,N
+GLM-130B,GLM,2022-12-27,Zhipu AI,https://arxiv.org/abs/2212.11685,210,Y
+GLM-4,GLM-130B,2024-06-05,Zhipu AI,https://github.com/THUDM/GLM-4,190,N
+GLM-4.5,GLM-4,2025-07-28,Zhipu AI,https://github.com/zai-org/GLM-4.5,15,Y
+GLM-5.3 Flash,GLM-4.5,2026-08-26,Z.ai,https://docs.z.ai/guides,3,Y
+GLM-5.4,GLM-4.5,2026-11-23,Z.ai,https://docs.z.ai/guides,2,N
+Mamba,Transformer,2023-12-31,Columbia/Together AI,https://arxiv.org/abs/2312.00752,640,Y
