@@ -2,15 +2,18 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 const container = d3.select("#container");
 
 // Declare the chart dimensions and margins.
-const width = window.innerWidth - 40;
-const height = window.innerHeight - 40;
+const models = await d3.csv("models.csv");
+
+const width = Math.max(window.innerWidth, 2600) - 40;
+// height scales with model count (~30px vertical room per model) so labels
+// don't stack on each other in the dense 2023-2026 era; browsers scroll.
+const height = Math.max(window.innerHeight, models.length * 30) - 40;
 const marginTop = 20;
 const marginRight = 80;
 const marginBottom = 20;
 const marginLeft = 40;
 const textLabelOffset = 10;
 
-const models = await d3.csv("models.csv");
 const prepped_models = models
     .map(d => {
         d.publish_date_obj = new Date(d.publish_date);
@@ -32,33 +35,33 @@ const links = root.links();
 const max_depth = d3.max(nodes, d => d.depth);
 
 // fix positions to spread out the tree branches
+// Layout strategy for dense data: every lineage family gets its own horizontal
+// band, and models inside a chain are staggered across rows (by chain depth +
+// name hash) so models released on the same date don't share label rows.
 const root_y = (height / 2) + 120;
 root.fy = root_y;
-const first_children_trees = root.children
-    .filter(d => ["BERT", "GPT"].includes(d.data.name))
-first_children_trees.forEach((tree, i) => {
-    const height_increment = height / (first_children_trees.length + 1);
-    const target_y = 45 + (i + 1) * height_increment;
-    tree.fy = target_y;
+
+// deterministic stagger: pseudo-shuffle each node into one of `staggerRows` rows
+const staggerRows = 7;
+const staggerHash = s => {
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return Math.abs(h);
+};
+
+const trees = root.children;
+// keep the map body clear of the two-column legend up top
+const bandAreaTop = marginTop + 320;
+const bandRegion = height - bandAreaTop - marginBottom - 20;
+const bandHeight = bandRegion / trees.length;
+trees.forEach((tree, i) => {
+    const bandCenter = bandAreaTop + (i + 0.5) * bandHeight;
+    tree.fy = bandCenter;
     tree.descendants().forEach(d => {
-        if (d.data.name.toLowerCase().startsWith("bloom")) {
-            // positioning hack
-            d.target_y = target_y + 170
-        } else {
-            d.target_y = target_y
-        }
+        const row = (d.depth * 3 + staggerHash(d.data.name) % 97) % staggerRows;
+        d.target_y = bandCenter + (row - (staggerRows - 1) / 2) * (bandHeight / (staggerRows + 1));
     });
-})
-const middle_children_trees = root.children
-    .filter(d => !["BERT", "GPT", "PaLM"].includes(d.data.name))
-middle_children_trees.forEach((tree, i) => {
-    const height_increment = 200 / (middle_children_trees.length + 1);
-    const target_y = root_y + (i + 1) * height_increment;
-    tree.fy = target_y;
-    tree.descendants().forEach(d => {
-        d.target_y = target_y
-    });
-})
+});
 
 // Declare the x (horizontal position) scale.
 const scale_x = d3.scaleUtc()
@@ -88,12 +91,25 @@ const years = d3.range(
 )
 .filter(y => y > 2018);
 
+// ~0.62em average glyph advance at the 16px default SVG font size, per side,
+// +12px breathing room so label BOUNDS (not circle edges) never touch
+const labelRadius = name => Math.max(32, name.length * 16 * 0.62 / 2 + 12)
+
 const simulation = d3.forceSimulation(nodes)
     .force("link", d3.forceLink(links).id((d) => d.name).distance(30).strength(0.3))
-    .force("charge", d3.forceManyBody().strength(-300))
-    .force("collide", d3.forceCollide().radius(32).strength(3))
-    .force("x", d3.forceX(d => scale_x(d.data.publish_date_obj)).strength(10))
+    .force("charge", d3.forceManyBody().strength(-500))
+    .force("collide", d3.forceCollide().radius(d => labelRadius(d.data.name)).strength(3).iterations(2))
+    // x pinning loosened 10 -> 1.2: keeps models near their release-date column
+    // but lets same-date models fan out horizontally instead of welding into
+    // one unreadable pile (that was the source of the label pile-ups).
+    .force("x", d3.forceX(d => scale_x(d.data.publish_date_obj)).strength(1.2))
     .force("y", d3.forceY(d => !!d.target_y ? d.target_y : height / 2).strength(d => 0.05 * (max_depth + 1 - d.depth)));
+
+// Converge the layout before painting: burn 300 ticks synchronously (deterministic
+// on every device, including headless screenshots), then paint once from the settled
+// positions below. Dragging restarts the sim, so live nudging still works.
+for (let i = 0; i < 300; i++) simulation.tick();
+simulation.stop();
 
 // Create the SVG container.
 const svg = d3.create("svg")
@@ -150,13 +166,16 @@ svg.append("g")
     .style("font-size", "22px");
 
 // Add a legend
+// two-column legend so the growing publisher list doesn't cover half the map
+const legendCols = publishers_with_num_models.length > 14 ? 2 : 1
+const legendColWidth = 240
 const legend = svg.append("g")
     .attr("class", "legend")
     .attr("transform", `translate(${marginLeft}, ${marginTop})`)  // Moved to upper left
     .selectAll("g")
     .data(publishers_with_num_models)
     .enter().append("g")
-    .attr("transform", (d, i) => `translate(0, ${i * 20})`);
+    .attr("transform", (d, i) => `translate(${(i % legendCols) * legendColWidth}, ${Math.floor(i / legendCols) * 20})`);
 
 // legend color blocks
 legend.append("rect")
@@ -219,7 +238,8 @@ descriptionBox.append("text")
     .style("font-size", "18px") // Set the font size of the text
     .text("https://github.com/phlogisticfugu/phlogistic-llm-map");
 
-simulation.on("tick", () => {
+// Paint links/nodes from current simulation positions.
+function paintPositions() {
     link
         .attr("x1", d => d.source.x)
         .attr("y1", d => d.source.y)
@@ -227,12 +247,75 @@ simulation.on("tick", () => {
         .attr("y2", d => d.target.y);
 
     node
-        .each(d => { // Add this block to constrain the nodes
-            d.x = Math.max(marginLeft + d.data.radius, Math.min(width - marginRight - d.data.radius, d.x));
-            d.y = Math.max(marginTop + textLabelOffset + d.data.radius, Math.min(height - marginBottom - d.data.radius, d.y));
-        })
-        .attr("transform", d => `translate(${d.x},${d.y})`); // Move the entire g element to new x,y position
-});
+        .attr("transform", d => `translate(${d.x},${d.y})`);
+}
+
+// Clamp to content box first — de-overlap must run on the CLAMPED coordinates.
+// (It used to run before this clamp, which snapped de-overlapped labels back
+// onto shared boundary rows, re-creating the collisions at the canvas edges.)
+function clampPositions() {
+    node.each(d => {
+        d.x = Math.max(marginLeft + d.data.radius, Math.min(width - marginRight - d.data.radius, d.x));
+        d.y = Math.max(marginTop + textLabelOffset + d.data.radius, Math.min(height - marginBottom - d.data.radius, d.y));
+    });
+}
+
+// Deterministic de-overlap pass: models released on the same day share an x
+// column, so force equilibrium alone can leave label bounds crossing. Labels
+// whose x-ranges overlap form "chains" (transitive via x-adjacency, found by
+// a sorted sweep); inside each chain labels are restacked top-to-bottom so
+// consecutive labels keep >=23px vertical separation (full 16px text band +
+// margin). Repeat until stable; runs on clamped, painted coordinates.
+const labelWidth = name => name.length * 16 * 0.62;
+function resolveOverlaps(maxPasses) {
+    const sep = 23;
+    const yBot = d => height - marginBottom - d.data.radius;
+    for (let pass = 0; pass < maxPasses; pass++) {
+        const sorted = nodes.slice().sort((a, b) => a.x - b.x);
+        let moved = 0;
+        let chain = [];
+        let chainRight = -Infinity;
+        const flush = () => {
+            if (chain.length > 1) {
+                chain.sort((p, q) => p.y - q.y);
+                for (let k = 1; k < chain.length; k++) {
+                    const prev = chain[k - 1], cur = chain[k];
+                    if (cur.y - prev.y < sep) {
+                        const target = Math.min(yBot(cur), prev.y + sep);
+                        if (target > cur.y + 0.5) { cur.y = target; moved++; }
+                    }
+                }
+            }
+            chain = [];
+            chainRight = -Infinity;
+        };
+        for (const n of sorted) {
+            const half = labelWidth(n.data.name) / 2;
+            if (chain.length && n.x - half < chainRight) {
+                chain.push(n);
+                if (n.x + half > chainRight) chainRight = n.x + half;
+            } else {
+                flush();
+                chain = [n];
+                chainRight = n.x + half;
+            }
+        }
+        flush();
+        if (!moved) break;
+    }
+}
+
+function updatePositions() {
+    clampPositions();
+    resolveOverlaps(4);
+    paintPositions();
+}
+
+clampPositions();
+resolveOverlaps(64);
+paintPositions();
+
+simulation.on("tick", updatePositions); // live repaint while dragging (re-clamps + re-resolves)
 
 function dragHandler(simulation) {
     function dragstarted(event, d) {
